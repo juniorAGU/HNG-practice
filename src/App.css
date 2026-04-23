@@ -1,0 +1,476 @@
+@import url('https://fonts.googleapis.com/css2?family=Spartan:wght@400;500;600;700;800&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --purple:        #7c5dfa;
+  --purple-light:  #9277ff;
+  --purple-dark:   #1e2139;
+  --nav-bg:        #1e2139;
+  --nav-top-bg:    #7c5dfa;
+  --body-bg:       #f8f8fb;
+  --text-dark:     #0c0e16;
+  --text-muted:    #888eb0;
+  --white:         #ffffff;
+}
+
+body {
+  font-family: 'Spartan', sans-serif;
+  background-color: var(--body-bg);
+  color: var(--text-dark);
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.sidebar {
+  width: 80px;
+  min-width: 80px;
+  height: 100vh;
+  background-color: #1e2139;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+  overflow: hidden;
+  z-index: 100;
+}
+
+/* ── Logo block ── */
+.sidebar__logo {
+  width: 100%;
+  position: relative;
+}
+
+.sidebar__logo-inner {
+  width: 100%;
+  background-color: #7c5dfa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 0 36px;
+  position: relative;
+  z-index: 1;
+}
+
+/* The white half-circle cutout at the bottom of the purple block */
+.sidebar__logo-curve {
+  width: 100%;
+  height: 28px;
+  background-color: #1e2139;
+  border-top-left-radius: 50%;
+  border-top-right-radius: 50%;
+  margin-top: -20px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Bottom section ── */
+.sidebar__bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding-bottom: 0;
+  width: 100%;
+}
+
+.sidebar__icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 24px 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s;
+}
+
+.sidebar__icon-btn:hover {
+  opacity: 0.7;
+}
+
+.sidebar__divider {
+  width: 100%;
+  height: 1px;
+  background-color: #494e6e;
+}
+
+.sidebar__avatar-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 24px 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar__avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.sidebar__avatar-btn:hover .sidebar__avatar {
+  border-color: #7c5dfa;
+}
+.invoices-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 48px 56px;
+  /* max-width: 860px; */
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ── Header ── */
+.invoices-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 48px;
+}
+
+.invoices-header__title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #0c0e16;
+  letter-spacing: -0.6px;
+  line-height: 1.1;
+}
+
+.invoices-header__subtitle {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #888eb0;
+  margin-top: 6px;
+}
+
+.invoices-header__right {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+/* ── Filter button ── */
+.filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Spartan', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0c0e16;
+  letter-spacing: 0.01em;
+  transition: color 0.2s;
+}
+
+.filter-btn:hover {
+  color: #7c5dfa;
+}
+
+.filter-btn__chevron {
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.filter-btn:hover .filter-btn__chevron {
+  transform: translateY(2px);
+}
+
+/* ── New Invoice button ── */
+.new-invoice-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background-color: #7c5dfa;
+  border: none;
+  border-radius: 50px;
+  padding: 8px 16px 8px 8px;
+  cursor: pointer;
+  font-family: 'Spartan', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+.new-invoice-btn:hover {
+  background-color: #9277ff;
+}
+
+.new-invoice-btn:active {
+  transform: scale(0.97);
+}
+
+.new-invoice-btn__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── Body ── */
+.invoices-page__body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.invoice-list{
+  width: 100%;
+  height: 100%;
+}
+.invoice-list::-webkit-scrollbar{
+  width: 6px;
+}
+.items-container{
+  width: 95%;
+  height: 17%;
+  margin: 20px auto;
+  padding: 0 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  filter: drop-shadow(10px 7px 5px gray);
+  background-color: white;
+  border-radius: 10px;
+}
+.items-container:hover{
+  border: 2px solid var(--purple-light);
+}
+.pending{
+  display: flex;
+  justify-content: space-between;
+  padding: 0 7px;
+  gap: 10px;
+  span{
+    
+  }
+}
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 240px;
+}
+
+.empty-state__illustration {
+  margin-bottom: 40px;
+}
+
+.empty-state__title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0c0e16;
+  letter-spacing: -0.3px;
+  margin-bottom: 20px;
+}
+
+.empty-state__desc {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #888eb0;
+  line-height: 1.8;
+}
+
+.empty-state__desc strong {
+  font-weight: 700;
+  color: #0c0e16;
+}
+
+
+.newadd{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    
+}
+
+
+
+
+
+
+@media (max-width: 900px) {
+  .app-layout {
+    flex-direction: column;
+  }
+  .invoices-page {
+    padding: 40px 32px;
+  }
+
+  .app-main {
+    flex: 1;
+  }
+  .sidebar {
+    width: 100%;
+    min-width: unset;
+    height: 72px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 20px;
+    border-top-right-radius: 0;
+    position: sticky;
+    top: 0;
+    padding: 0;
+  }
+
+  /* Logo block becomes left pill */
+  .sidebar__logo {
+    width: auto;
+    height: 100%;
+    display: flex;
+    align-items: stretch;
+  }
+
+  .sidebar__logo-inner {
+    width: 72px;
+    height: 72px;
+    padding: 0;
+    border-radius: 0;
+    border-bottom-right-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Hide the curve divider — not needed in horizontal layout */
+  .sidebar__logo-curve {
+    display: none;
+  }
+
+  /* Bottom actions become right-side row */
+  .sidebar__bottom {
+    flex-direction: row;
+    align-items: center;
+    padding: 0 24px 0 0;
+    gap: 0;
+    width: auto;
+  }
+
+  .sidebar__icon-btn {
+    padding: 0 20px;
+    width: auto;
+    height: 72px;
+  }
+
+  /* Divider becomes vertical */
+  .sidebar__divider {
+    width: 1px;
+    height: 72px;
+    background-color: #494e6e;
+  }
+
+  .sidebar__avatar-btn {
+    padding: 0 0 0 20px;
+    width: auto;
+    height: 72px;
+  }
+}
+
+
+/* ── Mobile (max 600px) ── */
+@media (max-width: 600px) {
+  .app-layout {
+    flex-direction: column;
+  }
+  .invoices-page {
+    padding: 28px 20px;
+  }
+
+  .invoices-header {
+    margin-bottom: 32px;
+  }
+
+  .invoices-header__title {
+    font-size: 1.35rem;
+  }
+
+  .invoices-header__right {
+    gap: 18px;
+  }
+
+  /* Hide "by status" text on mobile — show only "Filter" */
+  .filter-btn span:first-child {
+    display: none;
+  }
+
+  .filter-btn::before {
+    content: 'Filter';
+    font-family: 'Spartan', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: inherit;
+  }
+
+  /* Hide "New Invoice" text on mobile — show only icon */
+  .new-invoice-btn span:last-child {
+    display: none;
+  }
+
+  .new-invoice-btn {
+    padding: 8px;
+    border-radius: 50%;
+  }
+  .sidebar {
+    height: 64px;
+  }
+
+  .sidebar__logo-inner {
+    width: 64px;
+    height: 64px;
+  }
+
+  .sidebar__icon-btn,
+  .sidebar__divider,
+  .sidebar__avatar-btn {
+    height: 64px;
+  }
+
+  .sidebar__avatar-btn {
+    padding: 0 0 0 16px;
+  }
+
+  .sidebar__icon-btn {
+    padding: 0 16px;
+  }
+}
